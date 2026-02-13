@@ -29,7 +29,7 @@ Pinch fixes this by wrapping Coinbase's Agentic Wallet infrastructure with agent
 ### Install
 
 ```bash
-npm install -g pinch
+npm install -g pinch-wallet
 ```
 
 ### Create a Wallet (One Command)

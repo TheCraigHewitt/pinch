@@ -1,5 +1,5 @@
 {
-  "name": "pinch",
+  "name": "pinch-wallet",
   "version": "0.1.0",
   "description": "One command to give any AI agent an agentic wallet. Built on Coinbase AWAL.",
   "type": "module",

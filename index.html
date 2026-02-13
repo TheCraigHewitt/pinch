@@ -69,8 +69,8 @@
   <!-- Nav -->
   <nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-[#0a0a0a]/90 backdrop-blur-sm">
     <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2 text-white font-semibold text-sm">
-        <span class="text-lg">&#x1F99E;</span> Pinch
+      <a href="#" class="flex items-center gap-2.5 text-white font-bold text-lg">
+        <span class="text-2xl">&#x1F99E;</span> Pinch
       </a>
       <div class="hidden md:flex items-center gap-6 text-sm text-gray-400">
         <a href="#features" class="hover:text-white transition-colors">Features</a>
@@ -136,7 +136,7 @@
       <!-- CTAs -->
       <div class="mt-8 flex flex-wrap gap-4 items-center">
         <button id="install-btn" class="install-pill bg-white text-black font-mono text-sm px-5 py-2.5 rounded-full flex items-center gap-3 hover:bg-gray-200 cursor-pointer" aria-label="Copy install command">
-          <span>npm install -g pinch</span>
+          <span>npm install -g pinch-wallet</span>
           <svg id="install-icon-copy" class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <svg id="install-icon-check" class="w-4 h-4 text-success hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
@@ -400,7 +400,7 @@
           <div class="bg-terminal p-5 font-mono text-sm leading-relaxed space-y-4">
             <div>
               <div class="text-gray-500"># Install</div>
-              <div><span class="text-accent">$</span> <span class="text-white">npm install -g pinch</span></div>
+              <div><span class="text-accent">$</span> <span class="text-white">npm install -g pinch-wallet</span></div>
             </div>
             <div>
               <div class="text-gray-500"># Create a wallet</div>
@@ -419,7 +419,7 @@
 
       <div class="mt-8 flex flex-wrap gap-4 items-center">
         <button id="install-btn-2" class="install-pill bg-white text-black font-mono text-sm px-5 py-2.5 rounded-full flex items-center gap-3 hover:bg-gray-200 cursor-pointer" aria-label="Copy install command">
-          <span>npm install -g pinch</span>
+          <span>npm install -g pinch-wallet</span>
           <svg class="install-copy-icon w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <svg class="install-check-icon w-4 h-4 text-success hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
@@ -433,7 +433,7 @@
   <!-- Footer -->
   <footer class="border-t border-white/5 py-8">
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-      <div>Built by Craig Hewitt &middot; MIT License &middot; <span class="font-mono">pinch v0.1.0</span></div>
+      <div>Built by <a href="https://x.com/thecraighewitt" target="_blank" rel="noopener" class="hover:text-white transition-colors">Craig Hewitt</a> &middot; MIT License &middot; <span class="font-mono">pinch v0.1.0</span></div>
       <a href="https://github.com/thecraighewitt/pinch" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
     </div>
   </footer>
@@ -476,7 +476,7 @@
     // 2. Copy to clipboard
     function setupCopyButton(btn) {
       btn.addEventListener('click', function () {
-        navigator.clipboard.writeText('npm install -g pinch').then(function () {
+        navigator.clipboard.writeText('npm install -g pinch-wallet').then(function () {
           var copyIcon = btn.querySelector('.install-copy-icon, #install-icon-copy');
           var checkIcon = btn.querySelector('.install-check-icon, #install-icon-check');
           if (copyIcon) copyIcon.classList.add('hidden');
