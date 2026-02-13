@@ -1,0 +1,38 @@
+{
+  "name": "pinch",
+  "version": "0.1.0",
+  "description": "One command to give any AI agent an agentic wallet. Built on Coinbase AWAL.",
+  "type": "module",
+  "bin": {
+    "pinch": "./bin/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "pinch",
+    "wallet",
+    "agentic",
+    "coinbase",
+    "awal",
+    "crypto",
+    "agent",
+    "ai"
+  ],
+  "author": "Craig Hewitt",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "inquirer": "^9.2.0",
+    "ora": "^8.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thecraighewitt/pinch"
+  }
+}

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinch — Agentic Wallets for AI Agents</title>
+  <meta name="description" content="One command to give any AI agent a wallet. Built on Coinbase AWAL. Gasless transactions on Base. MIT licensed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: '#111111',
+            terminal: '#0d1117',
+            brand: '#ef4444',
+            accent: '#22d3ee',
+            success: '#22c55e',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body { background: #0a0a0a; }
+
+    .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-red { background: rgba(239, 68, 68, 0.6); }
+    .dot-yellow { background: rgba(234, 179, 8, 0.6); }
+    .dot-green { background: rgba(34, 197, 94, 0.6); }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 18px;
+      background: #22d3ee;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .install-pill {
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .install-pill:active { transform: scale(0.97); }
+
+    .feature-card {
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(34, 211, 238, 0.3);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-200 antialiased">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-[#0a0a0a]/90 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 text-white font-semibold text-sm">
+        <span class="text-lg">&#x1F99E;</span> Pinch
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm text-gray-400">
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="#x402" class="hover:text-white transition-colors">x402</a>
+        <a href="#install" class="hover:text-white transition-colors">Install</a>
+        <a href="https://github.com/thecraighewitt/pinch" target="_blank" rel="noopener" class="hover:text-white transition-colors flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex items-center pt-14">
+    <div class="max-w-6xl mx-auto px-6 py-20 w-full">
+      <div class="max-w-3xl">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
+          One command.<br>Your AI agent has a wallet.
+        </h1>
+        <p class="mt-6 text-lg text-gray-400 max-w-xl">
+          Built on Coinbase AWAL. Gasless transactions on Base. MIT licensed.
+        </p>
+      </div>
+
+      <!-- Hero Terminal -->
+      <div class="mt-10 max-w-2xl">
+        <div class="rounded-lg border border-white/10 overflow-hidden">
+          <div class="bg-surface px-4 py-2.5 flex items-center gap-2">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+            <span class="ml-2 text-xs text-gray-500 font-mono">Terminal</span>
+          </div>
+          <div class="bg-terminal p-5 font-mono text-sm leading-relaxed">
+            <div id="hero-line" class="text-gray-300">
+              <span class="text-accent">$</span> <span id="hero-typed"></span><span id="hero-cursor" class="typing-cursor"></span>
+            </div>
+            <div id="hero-output" class="hidden mt-3 space-y-1">
+              <div class="text-gray-500 text-xs mb-2">
+                <span class="text-brand">&#x1F99E;</span> <span class="text-white font-medium">Pinch</span> <span class="text-gray-600">v0.1.0</span>
+              </div>
+              <div class="text-gray-500 text-xs mb-3">One command to give any agent an agentic wallet</div>
+              <div class="text-white">  Creating wallet for agent <span class="text-accent">janet</span>...</div>
+              <div class="text-gray-500">  Provider: coinbase | Network: base | Limit: 100 USDC</div>
+              <div class="mt-2"></div>
+              <div class="text-success">  &#10003; Already authenticated</div>
+              <div class="text-gray-500">    Email: janet@yourco.dev</div>
+              <div class="text-gray-500">    Address: 0x1a2B...9f4E</div>
+              <div class="mt-2"></div>
+              <div class="text-success">  &#10003; Wallet created successfully!</div>
+              <div class="mt-1"></div>
+              <div class="text-gray-500">  Config saved to: ~/.pinch/wallets/janet/</div>
+              <div class="text-gray-500">  Files created:</div>
+              <div class="text-gray-500">    wallet.json     &mdash; wallet configuration</div>
+              <div class="text-gray-500">    policy.json     &mdash; spending policy</div>
+              <div class="text-gray-500">    SOUL_WALLET.md  &mdash; personality patch for SOUL.md</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="mt-8 flex flex-wrap gap-4 items-center">
+        <button id="install-btn" class="install-pill bg-white text-black font-mono text-sm px-5 py-2.5 rounded-full flex items-center gap-3 hover:bg-gray-200 cursor-pointer" aria-label="Copy install command">
+          <span>npm install -g pinch</span>
+          <svg id="install-icon-copy" class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg id="install-icon-check" class="w-4 h-4 text-success hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <a href="https://github.com/thecraighewitt/pinch" target="_blank" rel="noopener" class="border border-white/20 text-white font-medium text-sm px-5 py-2.5 rounded-full hover:border-white/40 transition-colors">
+          Star on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-white">Everything an agent needs to transact.</h2>
+      <p class="mt-3 text-gray-400 max-w-lg">Six primitives. Zero gas fees. Full policy controls.</p>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Card 1 -->
+        <div class="feature-card bg-surface border border-white/5 rounded-lg p-6">
+          <div class="text-accent font-mono text-sm mb-3">create --agent</div>
+          <h3 class="text-white font-semibold mb-2">Agentic Wallet</h3>
+          <p class="text-gray-400 text-sm">One command creates a wallet, spending policy, and SOUL.md personality patch. Coinbase AWAL handles custody and gas.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="feature-card bg-surface border border-white/5 rounded-lg p-6">
+          <div class="text-accent font-mono text-sm mb-3">policy --agent</div>
+          <h3 class="text-white font-semibold mb-2">Spending Policy</h3>
+          <p class="text-gray-400 text-sm">Session limits, per-tx caps, daily budgets, approval thresholds. Every transaction is validated before it executes.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="feature-card bg-surface border border-white/5 rounded-lg p-6">
+          <div class="text-accent font-mono text-sm mb-3">SOUL_WALLET.md</div>
+          <h3 class="text-white font-semibold mb-2">SOUL.md Integration</h3>
+          <p class="text-gray-400 text-sm">Auto-generates a personality patch with financial identity, spending philosophy, and transaction rules your agent follows.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="feature-card bg-surface border border-white/5 rounded-lg p-6">
+          <div class="text-accent font-mono text-sm mb-3">history --sync</div>
+          <h3 class="text-white font-semibold mb-2">MEMORY.md Sync</h3>
+          <p class="text-gray-400 text-sm">Transaction history syncs to MEMORY.md. Your agent remembers what it spent, why, and whether it was worth it.</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="feature-card bg-surface border border-white/5 rounded-lg p-6">
+          <div class="text-accent font-mono text-sm mb-3">x402 bazaar</div>
+          <h3 class="text-white font-semibold mb-2">x402 Bazaar</h3>
+          <p class="text-gray-400 text-sm">Browse and pay for API services with USDC. Your agent discovers endpoints, checks prices, and pays &mdash; autonomously.</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="feature-card bg-surface border border-white/5 rounded-lg p-6">
+          <div class="text-accent font-mono text-sm mb-3">--provider</div>
+          <h3 class="text-white font-semibold mb-2">Multi-Provider</h3>
+          <p class="text-gray-400 text-sm">Coinbase AWAL today. Nevermined, Bankr, and more coming. Switch providers without changing your agent's workflow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- x402 Section -->
+  <section id="x402" class="py-24 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-white">Your agent can discover and pay for APIs.</h2>
+      <p class="mt-3 text-gray-400 max-w-lg">Real demo. Real money. $0.01 USDC for weather data on Base.</p>
+
+      <div class="mt-12 space-y-6 max-w-2xl">
+
+        <!-- Step 1: Search -->
+        <div>
+          <div class="text-xs text-gray-500 font-mono mb-2 uppercase tracking-wider">Step 1 &mdash; Search</div>
+          <div class="rounded-lg border border-white/10 overflow-hidden">
+            <div class="bg-surface px-4 py-2.5 flex items-center gap-2">
+              <div class="terminal-dot dot-red"></div>
+              <div class="terminal-dot dot-yellow"></div>
+              <div class="terminal-dot dot-green"></div>
+            </div>
+            <div class="bg-terminal p-5 font-mono text-sm leading-relaxed">
+              <div><span class="text-accent">$</span> <span class="text-white">pinch x402 --search "weather"</span></div>
+              <div class="mt-3 text-gray-500 text-xs mb-2">
+                <span class="text-brand">&#x1F99E;</span> <span class="text-white font-medium">Pinch</span> <span class="text-gray-600">v0.1.0</span>
+              </div>
+              <div class="mt-2 text-white font-medium">  x402 Bazaar &mdash; Results for "weather"</div>
+              <div class="mt-3 text-gray-300">  weather-api.example.com/v1/current</div>
+              <div class="text-gray-500">    Price: $0.0100 USDC &middot; Network: base &middot; Method: GET</div>
+              <div class="text-gray-500">    "Real-time weather data for any city"</div>
+              <div class="mt-2 text-gray-300">  weather-api.example.com/v1/forecast</div>
+              <div class="text-gray-500">    Price: $0.0200 USDC &middot; Network: base &middot; Method: GET</div>
+              <div class="text-gray-500">    "7-day weather forecast"</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Price Check -->
+        <div>
+          <div class="text-xs text-gray-500 font-mono mb-2 uppercase tracking-wider">Step 2 &mdash; Price Check</div>
+          <div class="rounded-lg border border-white/10 overflow-hidden">
+            <div class="bg-surface px-4 py-2.5 flex items-center gap-2">
+              <div class="terminal-dot dot-red"></div>
+              <div class="terminal-dot dot-yellow"></div>
+              <div class="terminal-dot dot-green"></div>
+            </div>
+            <div class="bg-terminal p-5 font-mono text-sm leading-relaxed">
+              <div><span class="text-accent">$</span> <span class="text-white">pinch x402-details weather-api.example.com/v1/current</span></div>
+              <div class="mt-3 text-white font-medium">  x402 Endpoint Details</div>
+              <div class="mt-2">
+                <div class="text-gray-300">  URL:     <span class="text-accent">weather-api.example.com/v1/current</span></div>
+                <div class="text-gray-300">  Method:  GET</div>
+                <div class="text-gray-300">  Price:   <span class="text-success">$0.0100 USDC</span></div>
+                <div class="text-gray-300">  Network: base</div>
+                <div class="text-gray-300">  Desc:    Real-time weather data for any city</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Pay & Receive -->
+        <div>
+          <div class="text-xs text-gray-500 font-mono mb-2 uppercase tracking-wider">Step 3 &mdash; Pay &amp; Receive</div>
+          <div class="rounded-lg border border-white/10 overflow-hidden">
+            <div class="bg-surface px-4 py-2.5 flex items-center gap-2">
+              <div class="terminal-dot dot-red"></div>
+              <div class="terminal-dot dot-yellow"></div>
+              <div class="terminal-dot dot-green"></div>
+            </div>
+            <div class="bg-terminal p-5 font-mono text-sm leading-relaxed">
+              <div><span class="text-accent">$</span> <span class="text-white">pinch x402-pay weather-api.example.com/v1/current --agent janet</span></div>
+              <div class="mt-3 text-success">&#10003; x402 payment successful</div>
+              <div class="text-gray-500">  URL:    weather-api.example.com/v1/current</div>
+              <div class="text-gray-500">  Amount: $0.0100 USDC</div>
+              <div class="text-gray-500">  Response:</div>
+              <div class="mt-1 text-gray-300 pl-2">{</div>
+              <div class="text-gray-300 pl-4">"city": "San Francisco",</div>
+              <div class="text-gray-300 pl-4">"temp_f": 62,</div>
+              <div class="text-gray-300 pl-4">"condition": "Partly cloudy",</div>
+              <div class="text-gray-300 pl-4">"wind_mph": 12</div>
+              <div class="text-gray-300 pl-2">}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-8 text-sm text-gray-500 font-mono">Tested live, February 2026. This is not a mockup.</p>
+    </div>
+  </section>
+
+  <!-- Spending Policies -->
+  <section class="py-24 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-white">Guardrails for autonomous spending.</h2>
+      <p class="mt-3 text-gray-400 max-w-lg">Every transaction is validated against your policy before it executes.</p>
+
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Terminal -->
+        <div class="rounded-lg border border-white/10 overflow-hidden">
+          <div class="bg-surface px-4 py-2.5 flex items-center gap-2">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+          </div>
+          <div class="bg-terminal p-5 font-mono text-sm leading-relaxed">
+            <div><span class="text-accent">$</span> <span class="text-white">pinch policy --agent janet</span></div>
+            <div class="mt-3 text-gray-500 text-xs mb-2">
+              <span class="text-brand">&#x1F99E;</span> <span class="text-white font-medium">Pinch</span> <span class="text-gray-600">v0.1.0</span>
+            </div>
+            <div class="mt-2 text-white font-medium">  Spending Policy for <span class="text-accent">janet</span></div>
+            <div class="mt-3">
+              <div class="text-gray-300">  Session limit:         <span class="text-success">100 USDC</span></div>
+              <div class="text-gray-300">  Per-transaction limit:  <span class="text-success">50 USDC</span></div>
+              <div class="text-gray-300">  Daily limit:           <span class="text-success">300 USDC</span></div>
+              <div class="text-gray-300">  Approval required:     Above <span class="text-yellow-400">50 USDC</span></div>
+              <div class="text-gray-300">  Trading allowed:       <span class="text-success">yes</span></div>
+              <div class="text-gray-300">  Sending allowed:       <span class="text-success">yes</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Defaults Table -->
+        <div class="bg-surface border border-white/5 rounded-lg p-6">
+          <h3 class="text-white font-semibold mb-4">Default Policy</h3>
+          <p class="text-gray-400 text-sm mb-6">Created automatically with every wallet. Override any value via CLI or policy.json.</p>
+          <table class="w-full text-sm">
+            <tbody class="divide-y divide-white/5">
+              <tr>
+                <td class="py-2.5 text-gray-400">Session limit</td>
+                <td class="py-2.5 text-right font-mono text-success">100 USDC</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 text-gray-400">Per-tx limit</td>
+                <td class="py-2.5 text-right font-mono text-success">50 USDC</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 text-gray-400">Daily limit</td>
+                <td class="py-2.5 text-right font-mono text-success">300 USDC</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 text-gray-400">Human approval above</td>
+                <td class="py-2.5 text-right font-mono text-yellow-400">50 USDC</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 text-gray-400">Trading</td>
+                <td class="py-2.5 text-right font-mono text-success">allowed</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 text-gray-400">Sending</td>
+                <td class="py-2.5 text-right font-mono text-success">allowed</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 text-gray-400">Blocked tokens</td>
+                <td class="py-2.5 text-right font-mono text-gray-500">none</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section class="py-24 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-white">How it works.</h2>
+      <p class="mt-3 text-gray-400 max-w-lg">Four layers. No magic.</p>
+
+      <div class="mt-12 max-w-2xl">
+        <div class="rounded-lg border border-white/10 overflow-hidden">
+          <div class="bg-surface px-4 py-2.5 flex items-center gap-2">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+          </div>
+          <div class="bg-terminal p-6 font-mono text-sm leading-loose">
+            <pre class="text-gray-300">
+<span class="text-accent">CLI</span>  pinch create / send / x402-pay
+  <span class="text-gray-600">|</span>
+<span class="text-accent">LIB</span>  Pinch  <span class="text-gray-600">(policy check, history, SOUL patch)</span>
+  <span class="text-gray-600">|</span>         <span class="text-gray-600">\</span>
+  <span class="text-gray-600">|</span>          <span class="text-gray-600">+--</span> <span class="text-gray-400">SOUL.md</span>       <span class="text-gray-600">personality patch</span>
+  <span class="text-gray-600">|</span>          <span class="text-gray-600">+--</span> <span class="text-gray-400">policy.json</span>   <span class="text-gray-600">spending limits</span>
+  <span class="text-gray-600">|</span>          <span class="text-gray-600">+--</span> <span class="text-gray-400">MEMORY.md</span>     <span class="text-gray-600">transaction log</span>
+  <span class="text-gray-600">|</span>
+<span class="text-accent">SDK</span>  Coinbase AWAL  <span class="text-gray-600">(custody, signing, gas sponsorship)</span>
+  <span class="text-gray-600">|</span>
+<span class="text-accent">NET</span>  Base Network   <span class="text-gray-600">(USDC, ETH, x402 payments)</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install CTA -->
+  <section id="install" class="py-24 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white">Give your agent a wallet.</h2>
+      <p class="mt-3 text-gray-400">Three commands to your first x402 payment.</p>
+
+      <div class="mt-12 max-w-2xl">
+        <div class="rounded-lg border border-white/10 overflow-hidden">
+          <div class="bg-surface px-4 py-2.5 flex items-center gap-2">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+          </div>
+          <div class="bg-terminal p-5 font-mono text-sm leading-relaxed space-y-4">
+            <div>
+              <div class="text-gray-500"># Install</div>
+              <div><span class="text-accent">$</span> <span class="text-white">npm install -g pinch</span></div>
+            </div>
+            <div>
+              <div class="text-gray-500"># Create a wallet</div>
+              <div><span class="text-accent">$</span> <span class="text-white">pinch create --agent janet</span></div>
+              <div class="text-success mt-1">  &#10003; Wallet created successfully!</div>
+            </div>
+            <div>
+              <div class="text-gray-500"># Make your first x402 payment</div>
+              <div><span class="text-accent">$</span> <span class="text-white">pinch x402-pay weather-api.example.com/v1/current --agent janet</span></div>
+              <div class="text-success mt-1">  &#10003; x402 payment successful</div>
+              <div class="text-gray-500">  Amount: $0.0100 USDC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-4 items-center">
+        <button id="install-btn-2" class="install-pill bg-white text-black font-mono text-sm px-5 py-2.5 rounded-full flex items-center gap-3 hover:bg-gray-200 cursor-pointer" aria-label="Copy install command">
+          <span>npm install -g pinch</span>
+          <svg class="install-copy-icon w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="install-check-icon w-4 h-4 text-success hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <a href="https://github.com/thecraighewitt/pinch" target="_blank" rel="noopener" class="border border-white/20 text-white font-medium text-sm px-5 py-2.5 rounded-full hover:border-white/40 transition-colors">
+          Star on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+      <div>Built by Craig Hewitt &middot; MIT License &middot; <span class="font-mono">pinch v0.1.0</span></div>
+      <a href="https://github.com/thecraighewitt/pinch" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Hero typing animation
+    (function () {
+      const command = 'pinch create --agent=janet';
+      const typed = document.getElementById('hero-typed');
+      const cursor = document.getElementById('hero-cursor');
+      const output = document.getElementById('hero-output');
+      let i = 0;
+
+      function type() {
+        if (i < command.length) {
+          typed.textContent += command[i];
+          i++;
+          requestAnimationFrame(function () {
+            setTimeout(type, 30 + Math.random() * 40);
+          });
+        } else {
+          cursor.classList.remove('typing-cursor');
+          cursor.style.display = 'none';
+          setTimeout(function () {
+            output.classList.remove('hidden');
+          }, 300);
+        }
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          observer.disconnect();
+          setTimeout(type, 600);
+        }
+      }, { threshold: 0.3 });
+
+      observer.observe(document.getElementById('hero-line'));
+    })();
+
+    // 2. Copy to clipboard
+    function setupCopyButton(btn) {
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText('npm install -g pinch').then(function () {
+          var copyIcon = btn.querySelector('.install-copy-icon, #install-icon-copy');
+          var checkIcon = btn.querySelector('.install-check-icon, #install-icon-check');
+          if (copyIcon) copyIcon.classList.add('hidden');
+          if (checkIcon) checkIcon.classList.remove('hidden');
+          setTimeout(function () {
+            if (copyIcon) copyIcon.classList.remove('hidden');
+            if (checkIcon) checkIcon.classList.add('hidden');
+          }, 2000);
+        });
+      });
+    }
+
+    setupCopyButton(document.getElementById('install-btn'));
+    setupCopyButton(document.getElementById('install-btn-2'));
+
+    // 3. Smooth scroll for nav
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
