@@ -5,7 +5,7 @@
 Built on [Coinbase AWAL](https://docs.cdp.coinbase.com/agentic-wallet/welcome) — the first wallet infrastructure built for autonomous agents.
 
 ```bash
-npx pinch create --agent=janet --provider=coinbase --limit=100
+npx pinch-wallet create --agent=janet --provider=coinbase --limit=100
 ```
 
 That's it. Janet now has a wallet, spending policy, transaction history, and a SOUL.md personality update that teaches her how to handle money.

@@ -5,7 +5,7 @@
 ### Tweet 1 (Main)
 I built the first Pinch wallet integration in 4 hours.
 
-One command to give any @pinaboratory agent an agentic wallet:
+One command to give any AI agent an agentic wallet:
 
 ```
 pinch create --agent=janet --provider=coinbase --limit=100
@@ -50,9 +50,9 @@ Built with:
 - JSONL transaction log (append-only)
 - Interactive setup wizard
 
-GitHub: [link]
+https://pinch.sh | https://github.com/TheCraigHewitt/pinch
 
-@CoinbaseDev @pinaboratory — who wants to test this?
+@CoinbaseDev — who wants to test this?
 
 ---
 
@@ -66,7 +66,7 @@ One command → your agent gets a @CoinbaseDev agentic wallet + spending policy 
 pinch create --agent=janet --provider=coinbase --limit=100
 ```
 
-GitHub: [link]
+https://pinch.sh
 
 ---
 
